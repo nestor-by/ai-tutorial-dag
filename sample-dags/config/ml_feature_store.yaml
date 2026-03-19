@@ -1,0 +1,15 @@
+feature_store:
+  owner: ml-platform
+  source_tables:
+    - analytics.customer_sessions
+    - analytics.customer_payments
+    - analytics.customer_support_events
+  entities:
+    - customer_id
+    - account_id
+  embedding_refresh:
+    enabled: true
+    model_family: text-embedding-3-small
+  output:
+    bucket: s3://company-ml-feature-store/exports
+    format: parquet
